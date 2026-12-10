@@ -1,4 +1,5 @@
 import express from 'express';
+import errorHandler from './middlewares/error.middleware.js';
 
 const app = express();
 
@@ -17,5 +18,7 @@ app.use((_req, res) => {
     message: 'Route not found.',
   });
 });
+
+app.use(errorHandler);
 
 export default app;
