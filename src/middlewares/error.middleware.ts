@@ -1,13 +1,16 @@
 import type { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
+import type { HttpError } from '../shared/errors/htttp-error.js';
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-  let status = err.status || 500;
-  let message = err.message || 'Internal Server Error';
+  const error = err as HttpError;
 
-  if (err instanceof ZodError) {
+  let status = error.status || 500;
+  let message = error.message || 'Internal Server Error';
+
+  if (error instanceof ZodError) {
     status = 400;
-    message = err.issues[0]?.message || 'Invalid request payload';
+    message = error.issues[0]?.message || 'Invalid request payload';
   }
 
   if (status >= 500) {
