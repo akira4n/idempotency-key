@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
-import type { HttpError } from '../shared/errors/htttp-error.js';
+import type { HttpError } from '../shared/errors/http-error.js';
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   const error = err as HttpError;
