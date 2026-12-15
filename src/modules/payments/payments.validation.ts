@@ -13,3 +13,9 @@ export const createPaymentSchema = z.object({
 });
 
 export type CreatePaymentPayload = z.infer<typeof createPaymentSchema>;
+
+export const paymentIdParamSchema = z.object({
+  id: z.uuid({ error: 'Invalid payment id.' }),
+});
+
+export type PaymentIdParams = z.infer<typeof paymentIdParamSchema>;
