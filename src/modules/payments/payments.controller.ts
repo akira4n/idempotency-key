@@ -42,7 +42,7 @@ const getPaymentById = async (
 
     res.status(200).json({
       success: true,
-      message: 'Payment retrieved successfuly.',
+      message: 'Payment retrieved successfully.',
       data: result,
     });
   } catch (error) {
